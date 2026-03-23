@@ -1,3 +1,40 @@
+/**
+ * ============================================
+ * TEST SCRIPT INFORMATION
+ * ============================================
+ * Test Name: User Sign-Up API Load Test
+ * Description: 
+ *   This test simulates multiple users sending sign-up requests
+ *   to the API endpoint to validate performance and reliability.
+ *
+ * Test Type: Load Test
+ * Tool: k6
+ *
+ * Author: Your Name
+ * Date Created: YYYY-MM-DD
+ *
+ * Target Endpoint:
+ *   POST /api/users/sign-up
+ *
+ * Environment:
+ *   BASE_URL is configurable via environment variable
+ *   Example:
+ *   k6 run --env BASE_URL=https://example.com script.js
+ *
+ * Test Configuration:
+ *   - Virtual Users (VUs): 10
+ *   - Duration: 30 seconds
+ *   - Threshold:
+ *       95% of requests should be below 500ms
+ *
+ * Notes:
+ *   - Uses default headers with optional API token
+ *   - Payload can be customized per test scenario
+ *   - Includes validation for both success and duplicate cases
+ *
+ * ============================================
+ */
+
 import http from 'k6/http' //import http module from k6
 import { check, sleep } from 'k6' //import check and sleep modules directly
 
@@ -38,7 +75,7 @@ export default function () {
   //example it needs authentication token, pwede nimo i-add sa headers
   const params = {
     headers: defaultHeaders,
-    
+
   }
 
   // 4.4 Execute Request - pwede nimo i-try ang lain-laing HTTP methods (GET, POST, PUT, DELETE) depende sa imong test case
